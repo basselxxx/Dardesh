@@ -1,0 +1,209 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user's private settings and persona document",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "username": { "type": "string", "description": "Display nickname (2-30 chars)" },
+        "gender": { "type": "string", "enum": ["male", "female", "other"] },
+        "country": { "type": "string", "description": "Country name in English" },
+        "bio": { "type": "string", "description": "Short user bio" },
+        "avatarUrl": { "type": "string", "description": "Optional avatar URL" },
+        "presence": { "type": "string", "enum": ["available", "away", "busy", "invisible"] },
+        "customStatus": { "type": "string", "description": "Optional custom status message" },
+        "themeId": { "type": "string", "description": "Selected app theme ID" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "username", "gender", "presence", "createdAt", "updatedAt"]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Discoverable non-PII public profile for chat and friend lookup",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "gender": { "type": "string", "enum": ["male", "female", "other"] },
+        "country": { "type": "string" },
+        "bio": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "presence": { "type": "string", "enum": ["available", "away", "busy", "invisible"] },
+        "customStatus": { "type": "string" },
+        "isDiscoverable": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "username", "gender", "presence", "isDiscoverable", "updatedAt"]
+    },
+    "ChatRoom": {
+      "title": "ChatRoom",
+      "description": "Location-based or custom community chat room",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "emoji": { "type": "string" },
+        "region": { "type": "string" },
+        "country": { "type": "string" },
+        "city": { "type": "string" },
+        "creatorId": { "type": "string" },
+        "creatorName": { "type": "string" },
+        "isPublic": { "type": "boolean" },
+        "pinnedText": { "type": "string" },
+        "activeCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "emoji", "creatorId", "isPublic", "activeCount", "createdAt", "updatedAt"]
+    },
+    "RoomMessage": {
+      "title": "RoomMessage",
+      "description": "Message inside a group chat room",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderGender": { "type": "string" },
+        "senderCountry": { "type": "string" },
+        "text": { "type": "string" },
+        "msgType": { "type": "string", "enum": ["text", "buzz", "audible"] },
+        "replyToAuthor": { "type": "string" },
+        "replyToText": { "type": "string" },
+        "audibleEmoji": { "type": "string" },
+        "audibleLabel": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomId", "senderId", "senderName", "text", "msgType", "createdAt"]
+    },
+    "DmThread": {
+      "title": "DmThread",
+      "description": "1-on-1 private message conversation metadata",
+      "type": "object",
+      "properties": {
+        "participantUids": { "type": "array" },
+        "lastMessage": { "type": "string" },
+        "lastSenderId": { "type": "string" },
+        "otherUserName": { "type": "string" },
+        "callerName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["participantUids", "lastMessage", "lastSenderId", "createdAt", "updatedAt"]
+    },
+    "DmMessage": {
+      "title": "DmMessage",
+      "description": "Message inside a 1-on-1 private message thread",
+      "type": "object",
+      "properties": {
+        "threadId": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "text": { "type": "string" },
+        "msgType": { "type": "string", "enum": ["text", "buzz", "audible", "call"] },
+        "replyToAuthor": { "type": "string" },
+        "replyToText": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["threadId", "participantUids", "senderId", "senderName", "text", "msgType", "createdAt"]
+    },
+    "WallPost": {
+      "title": "WallPost",
+      "description": "Personal wall activity post with public or friends-only visibility",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorGender": { "type": "string" },
+        "authorCountry": { "type": "string" },
+        "mood": { "type": "string" },
+        "text": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["public", "friends"] },
+        "isPublic": { "type": "boolean" },
+        "allowedUids": { "type": "array" },
+        "likeCount": { "type": "integer" },
+        "likedByUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "text", "visibility", "isPublic", "allowedUids", "likeCount", "likedByUids", "createdAt", "updatedAt"]
+    },
+    "FriendRequest": {
+      "title": "FriendRequest",
+      "description": "Friend connection / request between two users",
+      "type": "object",
+      "properties": {
+        "fromUid": { "type": "string" },
+        "fromName": { "type": "string" },
+        "fromGender": { "type": "string" },
+        "fromCountry": { "type": "string" },
+        "toUid": { "type": "string" },
+        "toName": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "status": { "type": "string", "enum": ["pending", "accepted", "declined"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fromUid", "fromName", "toUid", "toName", "participantUids", "status", "createdAt", "updatedAt"]
+    },
+    "VideoCallSession": {
+      "title": "VideoCallSession",
+      "description": "Real-time 1-on-1 video or audio call signaling session",
+      "type": "object",
+      "properties": {
+        "callerId": { "type": "string" },
+        "callerName": { "type": "string" },
+        "calleeId": { "type": "string" },
+        "calleeName": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "callType": { "type": "string", "enum": ["video", "audio"] },
+        "status": { "type": "string", "enum": ["ringing", "active", "ended", "declined"] },
+        "offerSdp": { "type": "string" },
+        "answerSdp": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["callerId", "callerName", "calleeId", "calleeName", "participantUids", "callType", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-scoped user profile document"
+    },
+    "/public_profiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Non-PII discoverable profile for chat and friend lookup"
+    },
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/ChatRoom" },
+      "description": "Public and community chat rooms"
+    },
+    "/rooms/{roomId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/RoomMessage" },
+      "description": "Messages inside a chat room"
+    },
+    "/dm_threads/{threadId}": {
+      "schema": { "$ref": "#/entities/DmThread" },
+      "description": "Private 1-on-1 DM threads"
+    },
+    "/dm_threads/{threadId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/DmMessage" },
+      "description": "Messages inside a private DM thread"
+    },
+    "/wall_posts/{postId}": {
+      "schema": { "$ref": "#/entities/WallPost" },
+      "description": "Personal wall feed posts"
+    },
+    "/friend_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/FriendRequest" },
+      "description": "Friend requests and accepted friendships"
+    },
+    "/video_calls/{callId}": {
+      "schema": { "$ref": "#/entities/VideoCallSession" },
+      "description": "Video and audio call sessions"
+    }
+  }
+}

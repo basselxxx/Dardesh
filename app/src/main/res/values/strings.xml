@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">Dardesh</string>
+    <string name="tagline">Connect worldwide with rooms, wall &amp; video calls</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="tab_rooms">Rooms</string>
+    <string name="tab_wall">Wall</string>
+    <string name="tab_messages">Messages</string>
+    <string name="tab_friends">Friends</string>
+    <string name="tab_profile">Profile</string>
+    <string name="video_call">Video Call</string>
+    <string name="audio_call">Voice Call</string>
+    <string name="end_call">End Call</string>
+    <string name="accept_call">Accept</string>
+    <string name="decline_call">Decline</string>
+    <string name="incoming_video_call">Incoming Video Call</string>
+    <string name="incoming_audio_call">Incoming Voice Call</string>
+    <string name="camera_permission_needed">Camera and microphone permissions are needed for video calls.</string>
+    <string name="grant_permissions">Grant Permissions</string>
+</resources>

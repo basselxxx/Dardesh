@@ -1,0 +1,6 @@
+{
+  "name": "Dardesh",
+  "description": "Location-based chat rooms, private messaging, personal wall, and video calling app.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
